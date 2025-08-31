@@ -1,0 +1,234 @@
+
+:root {
+  --yg-gold-start: #f6d786;
+  --yg-gold-end:   #b8872a;
+  --yg-gold-border:#8a6a1f;
+  --yg-press:      #7a5a14;
+  --yg-shadow:     rgba(0,0,0,.45);
+}
+
+body{
+    cursor: url("../assets/cursor/yugicursor.png"), default;
+}
+
+button,a,img:hover,button:hover,a:hover{
+     cursor: url("../assets/cursor/yamiyugicursorGLOW.png"), auto;
+}
+
+.bg-video{
+    position: absolute;
+    z-index: -2;    
+    width: 115%;
+    height: 100%;
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+}
+
+.bg-video::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,0.80) 80%,
+        rgba(0,0,0,1) 100%
+    );
+
+}
+
+.container{
+    position: relative;
+    z-index: 3;
+    display: flex;
+    height: 100vh;
+}
+
+.container__left{
+    width: 35%;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.container__rigth{
+    width: 65%;
+}
+.score_box{
+    background-color: #fff;
+    padding: 30px;
+
+}
+
+.frame{
+    border: 3px solid #000;
+    border-radius: 5px;
+}
+
+.card_details{
+    background-color: #fff;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 6rem;
+    width: 100%;
+}
+
+#card-name{
+    font-size: 0.8rem;
+}
+
+#card-type{
+   font-size: 1rem;
+}
+
+.card-box__container{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.3rem;
+}
+
+.card-versus__container{
+
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.1rem;
+    height: 300px;
+     margin-top: 4rem;
+}
+
+.versus-top,
+.versus-bottom {
+    display: flex;
+    align-items: center
+}
+
+.versus-bottom {
+   margin-top:  1rem;
+ 
+}
+
+#next-duel{
+    display: none;
+}
+
+.card-box {
+    height: 9rem;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.versus-top{
+    display: flex;
+    justify-content: center;
+}
+
+.card-infield {
+    height: 11.2rem;
+    margin: 0% 1% 0;
+    border-radius: 8px;
+ 
+}
+
+.card{
+    transition: transform 0.2s;
+}
+
+.card:hover{
+    transform: scale(1.2);
+}
+
+.versus-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  margin-top: 1rem;
+}
+
+.rpgi-button,
+#next-duel {
+  font-family: "Cinzel", "Trajan Pro", serif;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+
+  padding: .85rem 1.75rem;
+  border-radius: 9999px;
+  border: 2px solid var(--yg-gold-border);
+  background: linear-gradient(180deg, var(--yg-gold-start), var(--yg-gold-end));
+  color: #231a00;
+
+  box-shadow:
+    0 6px 0 var(--yg-press),
+    0 10px 24px var(--yg-shadow),
+    inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
+
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
+}
+
+#next-duel { display: none; }
+
+.rpgi-button:hover,
+#next-duel:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.rpgi-button:active,
+#next-duel:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 0 var(--yg-press),
+    0 6px 14px var(--yg-shadow),
+    inset 0 6px 12px rgba(0,0,0,.18);
+}
+
+.rpgi-button:focus-visible,
+#next-duel:focus-visible {
+  outline: 3px solid #ffec99;
+  outline-offset: 3px;
+}
+
+.rpgi-button.is-winning,
+#next-duel.is-winning {
+  animation: yg-glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes yg-glow {
+  from {
+    box-shadow:
+      0 6px 0 var(--yg-press),
+      0 0 0 0 rgba(255, 212, 128, .85),
+      inset 0 0 12px 2px rgba(255, 210, 100, .35);
+  }
+  to {
+    box-shadow:
+      0 6px 0 var(--yg-press),
+      0 0 24px 8px rgba(255, 212, 128, .95),
+      inset 0 0 18px 6px rgba(255, 210, 100, .5);
+  }
+}
+
+.rpgi-button[disabled],
+#next-duel[disabled] {
+  opacity: .65;
+  cursor: not-allowed;
+  filter: grayscale(.35) brightness(.95);
+}
